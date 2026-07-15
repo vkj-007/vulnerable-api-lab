@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:10-alpine
+    environment:
+      POSTGRES_DB: vvda
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "P@ssw0rdPostgres676&&&&****"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:5-alpine
+
+  web:
+    image: vvda-web:latest
+    build: .
+    depends_on:
+      - db
+      - redis
+    environment:
+      DB_HOST: db
+      REDIS_HOST: redis
+    ports:
+      - "8000:8000"
+    command: sh -c "python manage.py migrate && gunicorn -w 4 -b 0.0.0.0:8000 vvda.wsgi"
+
+volumes:
+  pgdata:

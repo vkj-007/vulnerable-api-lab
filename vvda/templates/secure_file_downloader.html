@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+
+{% block includes %}
+
+
+{%endblock %}
+
+{% block content %}
+
+{%if Error %}
+<br><br><br>
+<h2 style='color:red;text-align:center'> Error: {{Error}}</h2>
+<br><br><br>
+{%endif%}
+
+
+<form>
+  <div class="form-group">
+    <div class="controls">
+      <input type="text" id="id_filename" class="floatLabel" name="filename">
+      <label for="id_filename">Insert name of a media file for secure download...</label>
+    </div>
+</div>
+
+
+<div class="form-group">
+<div class="controls">
+<button id="downloadbutton" class="" type="button" onclick="download();">Download</button>
+</div>
+</div>
+
+
+</form>
+
+
+<script>
+var input = document.getElementById("id_filename");
+
+input.addEventListener("keyup", function(event) {
+
+  if (event.keyCode === 13) {
+
+
+
+   event.preventDefault();
+   download();
+  }
+});
+function download(){
+
+newurl = window.location.pathname + "?filename=" + $('#id_filename').val();
+
+window.location = newurl;
+return false;
+}
+
+</script>
+
+{% endblock %}

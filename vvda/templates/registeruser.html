@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+
+{% block includes %}
+
+
+{%endblock %}
+
+{% block content %}
+
+
+<form action="" method="post">
+  <!--  General -->
+  <div class="form-group">
+<div style='color:red'>
+ {{form.errors}}
+</div>
+
+
+<h2 style='color: white;' class="heading">Register</h2>
+    <div class="controls">
+      <input type="text" id="id_username" class="floatLabel" name="username">
+      <label for="id_username">Username</label>
+    </div>
+    <div class="controls">
+      <input type="text" id="id_email" class="floatLabel" name="email">
+      <label for="id_email">Email</label>
+    </div>
+    <div class="controls">
+      <input type="password" id="id_password" class="floatLabel" name="password">
+      <label for="id_password">Password</label>
+    </div>
+
+  </div>
+
+<div class="form-group">
+<div class="controls">
+<button class="" type="submit">Submit</button>
+</div>
+</div>
+{% csrf_token %}
+
+</form>
+
+
+
+
+{% endblock %}

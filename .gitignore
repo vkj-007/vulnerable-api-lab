@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+env/
+.venv/
+db.sqlite3
+*.log
+media/uploads/*
+!media/uploads/.gitkeep
+.env
+*.pem
+*.crt
+*.key
+staticfiles/
+*.tar

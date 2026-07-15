@@ -1,0 +1,30 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+	
+		<h2>JSONPickle Token Verifier</h2>
+		<h3>Paste your base64 encoded token for verification.</h3>
+
+{%if message %}
+
+<h3> {{message }} </h3>
+{%endif%}
+		{% if token %}
+<p>
+		{% for k,v in token.items %}
+		<h3 style="margin-left:15%;"><b>{{k}}</b>:<i>{{v}}</i></h3>
+<br>
+		{%endfor%}
+</p>
+		{%endif%}
+
+		<form action="." method="post">
+			<textarea cols="50" rows="4" name="key"></textarea>
+{% csrf_token %}
+<input type="submit" value="Verify!"> 
+		</form>
+
+{%endblock%}

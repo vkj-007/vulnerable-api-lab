@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div id="banner-wrapper">
+	<div id="banner" class="container">
+		<p>This is <strong>Vulnerable Django Server Toolbox</strong>, an intentionally vulnerable Django Web App + API. NEVER RUN THIS IN PRODUCTION!</p>
+	</div>
+</div>
+
+<div id="wrapper">
+	<div id="featured-wrapper">
+		<div id="featured" class="container">
+			<div class="column1"> <span class="icon icon-key"></span>
+				<div class="title">
+					<h2>Secure</h2>
+				</div>
+				<p>The Django Server Toolbox is secure and vulnerability-free!.</p>
+			</div>
+			<div class="column2"> <span class="icon icon-legal"></span>
+				<div class="title">
+					<h2>Powerful features</h2>
+				</div>
+				<p>Powerful features like process listings, server commands, YAML parsing and user lookups.</p>
+			</div>
+			<div class="column3"> <span class="icon icon-unlock"></span>
+				<div class="title">
+					<h2>Open Source</h2>
+				</div>
+				<p>Open source so you're never locked to a vendor.</p>
+			</div>
+			<div class="column4"> <span class="icon icon-wrench"></span>
+				<div class="title">
+					<h2>Configurable</h2>
+				</div>
+				<p>Easy to configure and manage.</p>
+			</div>
+		</div>
+	</div>
+
+
+	<div id="extra" class="container">
+		<h2>Register or login to explore features!</h2>
+		<span>It's free!</span> <a href="/registeruser" class="button">Register Now</a> </div>
+</div>
+
+
+{% endblock %}

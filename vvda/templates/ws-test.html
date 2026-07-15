@@ -1,0 +1,43 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+	
+		<h2>Web Socket Test</h2>
+		<h3>Test your websocket implementation</h3>
+
+
+		
+
+
+
+		
+			<textarea cols="50" rows="4" id="result"></textarea>
+{% csrf_token %}
+<button type="button" value="Test Web Socket!" onclick="testws();">Test Web Socket!</button>
+		
+<script>
+
+
+function testws(){
+
+var socket = new WebSocket("ws://" + window.location.host + "/ws/");
+
+socket.onmessage = function(e) {
+    $('#result').val(e.data);
+    //alert(e.data);
+}
+socket.onopen = function() {
+    socket.send("hello world");
+}
+// Call onopen directly if socket is already open
+if (socket.readyState == WebSocket.OPEN) socket.onopen();
+
+}
+
+
+</script>
+
+{%endblock%}

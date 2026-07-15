@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+
+{% block includes %}
+
+
+{%endblock %}
+
+{% block content %}
+
+
+{% if user %}
+<form>
+  <div class="form-group">
+
+
+
+<h2 style='color: white;' class="heading">Your User Info:</h2>
+    <div class="controls">
+      <input type="text" id="id_id" readonly class="floatLabel" name="id" value="{{user.id}}">
+      <label for="id_id">ID</label>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="id_username" readonly class="floatLabel" name="username" value="{{user.username}}">
+      <label for="id_username">Username</label>
+    </div>
+    <div class="controls">
+      <input type="text" id="id_password" readonly class="floatLabel" name="password" value="{{user.password}}">
+      <label for="id_password">Password Hash</label>
+    </div>
+
+
+
+
+
+    <div class="controls">
+      <input type="text" id="id_superuser" readonly class="floatLabel" name="superuser" value="{{user.is_superuser}}">
+      <label for="id_superuser">Is Superuser</label>
+    </div>
+  </div>
+</form>
+{%endif%}
+
+
+
+
+{% endblock %}

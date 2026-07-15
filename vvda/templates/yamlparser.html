@@ -1,0 +1,26 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+	
+		<h2>YAML Parser</h2>
+		<h3>Paste your AWS appspec.yml for parsing.</h3>
+
+		{% if parsed %}
+<p>
+		{% for k,v in parsed.items %}
+		<div style="margin-left:15%;"><h3 style="color:white;"><b>{{k}}</b></h3>:<h5 style="color:cyan;"><i>{{v}}</i></h5></div>
+<br>
+		{%endfor%}
+</p>
+		{%endif%}
+
+		<form action="." method="post">
+			<textarea cols="50" rows="4" name="yamldata"></textarea>
+{% csrf_token %}
+<input type="submit" value="Parse!"> 
+		</form>
+
+{%endblock%}
