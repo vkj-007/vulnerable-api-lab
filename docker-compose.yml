@@ -22,9 +22,60 @@ services:
     environment:
       DB_HOST: db
       REDIS_HOST: redis
-    ports:
-      - "8000:8000"
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./static:/app/static:ro
+      - ./media:/app/media:ro
+    networks:
+      - default
+      - metadata_net
     command: sh -c "python manage.py migrate && gunicorn -w 4 -b 0.0.0.0:8000 vvda.wsgi"
+
+  daphne:
+    image: vvda-web:latest
+    depends_on:
+      - web
+    environment:
+      DB_HOST: db
+      REDIS_HOST: redis
+      REDIS_URL: redis://redis:6379
+    command: daphne -b 0.0.0.0 vvda.asgi:channel_layer -p 9000
+
+  worker:
+    image: vvda-web:latest
+    depends_on:
+      - web
+    environment:
+      DB_HOST: db
+      REDIS_HOST: redis
+      REDIS_URL: redis://redis:6379
+    command: python manage.py runworker --only-channels=websocket.*
+
+  nginx:
+    build: ./nginx
+    depends_on:
+      - web
+      - daphne
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./static:/app/static:ro
+      - ./media:/app/media:ro
+      - ./nginx/localhost.crt:/etc/nginx/ssl/localhost.crt:ro
+      - ./nginx/localhost.key:/etc/nginx/ssl/localhost.key:ro
+      - ./nginx/metadata.html:/usr/share/nginx/metadata/metadata.html:ro
+    networks:
+      default: {}
+      metadata_net:
+        ipv4_address: 169.254.169.254
 
 volumes:
   pgdata:
+
+networks:
+  default:
+  metadata_net:
+    ipam:
+      config:
+        - subnet: 169.254.169.0/24

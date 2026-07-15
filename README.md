@@ -18,15 +18,26 @@ This is an intentionally vulnerable Django web app/API, built as a hands-on lab 
 - **Insecure Django configuration** — `DEBUG=True`, `ALLOWED_HOSTS=['*']`, unsalted MD5 password hashing, no password validators, `FILE_UPLOAD_PERMISSIONS=0o777`, insecure cookie/XSS header settings, CORS wide open (`CORS_ORIGIN_ALLOW_ALL=True`)
 
 Everything needed is in this folder: the app source, the `Dockerfile`,
-and `docker-compose.yml`.
+`docker-compose.yml`, and an `nginx/` reverse proxy setup that mirrors the
+original lab VM's architecture (nginx + gunicorn + daphne + a Channels
+worker), so Swagger/ReDoc/admin/GraphiQL, websockets (`/ws/`), and the
+SSRF-to-cloud-metadata lab all work the same way they did on the VM.
 
 ## Quick start
 
 1. Install Docker Desktop (or Docker Engine + Compose).
-2. Clone this repo, then from inside it run:
+2. Clone this repo, then from inside it generate a self-signed TLS cert
+   (not included in the repo):
+   ```
+   openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
+     -keyout nginx/localhost.key -out nginx/localhost.crt \
+     -subj "/CN=localhost"
+   ```
+3. Start everything:
    ```
    docker compose up -d --build
    ```
-3. Open http://localhost:8000
+4. Open http://localhost/ or https://localhost/ (self-signed cert — your
+   browser will warn, that's expected)
 
 To stop: `docker compose down` (add `-v` to also wipe the database volume).
