@@ -9,6 +9,11 @@ services:
       POSTGRES_PASSWORD: "P@ssw0rdPostgres676&&&&****"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
 
   redis:
     image: redis:5-alpine
@@ -17,8 +22,10 @@ services:
     image: vvda-web:latest
     build: .
     depends_on:
-      - db
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
     environment:
       DB_HOST: db
       REDIS_HOST: redis
@@ -33,6 +40,7 @@ services:
 
   daphne:
     image: vvda-web:latest
+    build: .
     depends_on:
       - web
     environment:
@@ -43,6 +51,7 @@ services:
 
   worker:
     image: vvda-web:latest
+    build: .
     depends_on:
       - web
     environment:
